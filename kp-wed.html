@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Коммерческое предложение: Создание сайта ВЭД компании</title>
+    <style>
+        :root {
+            --primary: #1a5276;
+            --secondary: #2980b9;
+            --accent: #e67e22;
+            --light: #f8f9fa;
+            --dark: #2c3e50;
+            --text: #333333;
+            --border: #e0e0e0;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            color: var(--text);
+            line-height: 1.6;
+            background-color: #f5f7fa;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+            border-radius: 0 0 10px 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        section {
+            background: white;
+            margin: 30px 0;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        
+        h2 {
+            color: var(--primary);
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--border);
+        }
+        
+        h3 {
+            color: var(--secondary);
+            margin: 20px 0 10px;
+        }
+        
+        ul {
+            padding-left: 20px;
+            margin: 15px 0;
+        }
+        
+        li {
+            margin-bottom: 8px;
+        }
+        
+        .highlight {
+            background-color: #e8f4fc;
+            padding: 15px;
+            border-left: 4px solid var(--secondary);
+            margin: 20px 0;
+            border-radius: 0 4px 4px 0;
+        }
+        
+        .pricing {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .price-card {
+            flex: 1;
+            min-width: 300px;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 25px;
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .price-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        
+        .price-card.featured {
+            border: 2px solid var(--accent);
+            position: relative;
+        }
+        
+        .price-card.featured::before {
+            content: "РЕКОМЕНДУЕМ";
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--accent);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+        
+        .price {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--primary);
+            margin: 15px 0;
+        }
+        
+        .price-note {
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 20px;
+        }
+        
+        .btn {
+            display: inline-block;
+            background: var(--accent);
+            color: white;
+            padding: 12px 25px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: background 0.3s;
+            border: none;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        
+        .btn:hover {
+            background: #d35400;
+        }
+        
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 40px auto;
+        }
+        
+        .timeline::after {
+            content: '';
+            position: absolute;
+            width: 4px;
+            background-color: var(--secondary);
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -2px;
+        }
+        
+        .timeline-item {
+            padding: 10px 40px;
+            position: relative;
+            width: 50%;
+            box-sizing: border-box;
+        }
+        
+        .timeline-item:nth-child(odd) {
+            left: 0;
+        }
+        
+        .timeline-item:nth-child(even) {
+            left: 50%;
+        }
+        
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background-color: white;
+            border: 4px solid var(--secondary);
+            border-radius: 50%;
+            top: 15px;
+            z-index: 1;
+        }
+        
+        .timeline-item:nth-child(odd)::after {
+            right: -10px;
+        }
+        
+        .timeline-item:nth-child(even)::after {
+            left: -10px;
+        }
+        
+        .timeline-content {
+            padding: 20px;
+            background-color: white;
+            border-radius: 6px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        .timeline-day {
+            font-weight: bold;
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .feature-card {
+            background: var(--light);
+            padding: 20px;
+            border-radius: 6px;
+            border-left: 4px solid var(--secondary);
+        }
+        
+        .contact-info {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .contact-item {
+            flex: 1;
+            min-width: 250px;
+            padding: 15px;
+            background: var(--light);
+            border-radius: 6px;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 30px 0;
+            color: #666;
+            border-top: 1px solid var(--border);
+            margin-top: 40px;
+        }
+        
+        @media (max-width: 768px) {
+            .timeline::after {
+                left: 31px;
+            }
+            
+            .timeline-item {
+                width: 100%;
+                padding-left: 70px;
+                padding-right: 25px;
+            }
+            
+            .timeline-item:nth-child(even) {
+                left: 0;
+            }
+            
+            .timeline-item:nth-child(odd)::after,
+            .timeline-item:nth-child(even)::after {
+                left: 21px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>КОММЕРЧЕСКОЕ ПРЕДЛОЖЕНИЕ</h1>
+            <p class="subtitle">Создание корпоративного сайта для компании ВЭД / Аутсорс Китай на платформе Tilda Publishing</p>
+        </div>
+    </header>
+    
+    <div class="container">
+        <section>
+            <h2>О ПРОЕКТЕ</h2>
+            <p>Создание современного корпоративного сайта для компании, предоставляющей услуги по внешнеэкономической деятельности и аутсорсингу производства в Китае. Сайт будет разработан на интуитивно понятной платформе Tilda Publishing, что позволит сотрудникам компании самостоятельно вносить изменения после завершения работ.</p>
+            
+            <div class="highlight">
+                <p><strong>Цель сайта:</strong> Привлечение новых клиентов из России и СНГ, заинтересованных в сотрудничестве с Китаем.</p>
+                <p><strong>Целевая аудитория:</strong> Производственные и торговые компании, логистические операторы, частные предприниматели.</p>
+            </div>
+        </section>
+        
+        <section>
+            <h2>СТОИМОСТЬ И УСЛОВИЯ</h2>
+            <div class="pricing">
+                <div class="price-card">
+                    <h3>БАЗОВЫЙ ПАКЕТ</h3>
+                    <div class="price">75 000 ₽</div>
+                    <p class="price-note">Разработка сайта "под ключ"</p>
+                    <ul>
+                        <li>Дизайн и верстка 12 страниц</li>
+                        <li>Адаптация под все устройства</li>
+                        <li>Настройка форм обратной связи</li>
+                        <li>Подключение аналитики</li>
+                        <li>Базовое SEO</li>
+                        <li>Обучение сотрудника</li>
+                        <li>Техподдержка 1 месяц</li>
+                    </ul>
+                    <button class="btn">ВЫБРАТЬ</button>
+                </div>
+                
+                <div class="price-card featured">
+                    <h3>ПРЕМИУМ ПАКЕТ</h3>
+                    <div class="price">95 000 ₽</div>
+                    <p class="price-note">Расширенная функциональность</p>
+                    <ul>
+                        <li>Всё из Базового пакета</li>
+                        <li>Мультиязычность (русский + английский)</li>
+                        <li>Интеграция с CRM</li>
+                        <li>Чат-бот для консультаций</li>
+                        <li>Расширенная SEO-оптимизация</li>
+                        <li>Подбор и обработка изображений</li>
+                        <li>Техподдержка 2 месяца</li>
+                    </ul>
+                    <button class="btn">ВЫБРАТЬ</button>
+                </div>
+            </div>
+            
+            <div class="highlight">
+                <p><strong>Оплата:</strong> 50% предоплата, 50% после завершения проекта и перед запуском сайта.</p>
+                <p><strong>Срок выполнения:</strong> 10 рабочих дней при условии своевременного предоставления контента.</p>
+            </div>
+        </section>
+        
+        <section>
+            <h2>СТРУКТУРА САЙТА (12 СТРАНИЦ)</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <h3>Главная страница</h3>
+                    <p>УТП, ключевые услуги, преимущества, призыв к действию</p>
+                </div>
+                <div class="feature-card">
+                    <h3>О компании</h3>
+                    <p>Опыт, команда, офис в Китае, партнеры</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Услуги (обзорная)</h3>
+                    <p>Карточки всех услуг с ссылками на детальные страницы</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Поиск поставщиков</h3>
+                    <p>Детальное описание услуги по поиску и верификации</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Контрактное производство</h3>
+                    <p>Организация производства под ключ в Китае</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Контроль качества</h3>
+                    <p>Система QC, инспекции, отчетность</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Логистика и таможня</h3>
+                    <p>Доставка, таможенное оформление, документы</p>
+                </div>
+                <div class="feature-card">
+                    <h3>ВЭД аутсорсинг под ключ</h3>
+                    <p>Полное сопровождение внешнеэкономической деятельности</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Схема работы</h3>
+                    <p>Этапы сотрудничества, таймлайн, инфографика</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Наши проекты</h3>
+                    <p>Кейсы, отзывы, примеры успешных проектов</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Вопросы и ответы</h3>
+                    <p>FAQ по частым вопросам клиентов</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Контакты</h3>
+                    <p>Контактные данные, форма заявки, карта</p>
+                </div>
+            </div>
+        </section>
+        
+        <section>
+            <h2>ПЛАН РАБОТ НА 10 ДНЕЙ</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-day">ДНИ 1-2</div>
+                        <h3>Погружение и фундамент</h3>
+                        <p>Создание прототипа, согласование структуры, подготовка рекомендаций по контенту</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-day">ДНИ 3-5</div>
+                        <h3>Дизайн и верстка</h3>
+                        <p>Разработка дизайна главной страницы, верстка всех страниц, подбор визуального контента</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-day">ДНИ 6-8</div>
+                        <h3>Наполнение и интеграции</h3>
+                        <p>Размещение финальных текстов, настройка форм, подключение аналитики, SEO-оптимизация</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-day">ДЕНЬ 9</div>
+                        <h3>Тестирование и обучение</h3>
+                        <p>Кросс-браузерное тестирование, обучение сотрудника работе с Tilda</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-day">ДЕНЬ 10</div>
+                        <h3>Запуск</h3>
+                        <p>Финальные правки, подключение домена, публикация сайта</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section>
+            <h2>ФУНКЦИОНАЛЬНОСТЬ САЙТА</h2>
+            <div class="highlight">
+                <p>После завершения проекта ваш сотрудник сможет самостоятельно:</p>
+            </div>
+            <ul>
+                <li>Редактировать любой текст на страницах с помощью визуального редактора</li>
+                <li>Добавлять, изменять и удалять страницы сайта</li>
+                <li>Управлять новостями или блогом через модуль "Блог"</li>
+                <li>Загружать изображения, видео и документы в медиабиблиотеку</li>
+                <li>Просматривать и экспортировать заявки из форм обратной связи</li>
+                <li>Управлять структурой меню и навигацией</li>
+            </ul>
+        </section>
+        
+        <section>
+            <h2>РАСПРЕДЕЛЕНИЕ ОБЯЗАННОСТЕЙ</h2>
+            <div class="contact-info">
+                <div class="contact-item">
+                    <h3>ЗОНА ОТВЕТСТВЕННОСТИ ИСПОЛНИТЕЛЯ</h3>
+                    <ul>
+                        <li>Консультация по ТЗ и структуре сайта</li>
+                        <li>Дизайн и визуальное оформление</li>
+                        <li>Верстка на платформе Tilda</li>
+                        <li>Техническая настройка и интеграции</li>
+                        <li>Подбор и обработка визуального контента</li>
+                        <li>Обучение сотрудника работе с сайтом</li>
+                        <li>Техническая поддержка после запуска</li>
+                    </ul>
+                </div>
+                <div class="contact-item">
+                    <h3>ЗОНА ОТВЕТСТВЕННОСТИ ЗАКАЗЧИКА</h3>
+                    <ul>
+                        <li>Предоставление текстового контента для всех страниц</li>
+                        <li>Предоставление логотипа и брендбука (при наличии)</li>
+                        <li>Оперативная обратная связь и согласование этапов</li>
+                        <li>Предоставление контактных данных для форм</li>
+                        <li>Решение вопросов с доменным именем</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+        
+        <section>
+            <h2>КОНТАКТЫ И СЛЕДУЮЩИЕ ШАГИ</h2>
+            <p>Готовы начать проект или у вас есть вопросы? Свяжитесь со мной удобным способом:</p>
+            
+            <div class="contact-info">
+                <div class="contact-item">
+                    <h3>Телефон / WhatsApp / Telegram</h3>
+                    <p>+7 (986) 333-33-47</p>
+                </div>
+                <div class="contact-item">
+                    <h3>Электронная почта</h3>
+                    <p>3333347@bk.ru</p>
+                </div>
+            </div>
+            
+            <div class="highlight">
+                <p><strong>Для начала работы необходимо:</strong></p>
+                <ol>
+                    <li>Подтвердить согласие с условиями предложения</li>
+                    <li>Предоставить логотип и фирменные цвета (при наличии)</li>
+                    <li>Оплатить 50% предоплаты</li>
+                    <li>Назначить ответственного сотрудника для согласований</li>
+                </ol>
+            </div>
+            
+           
+        </section>
+    </div>
+    
+    <footer>
+        <div class="container">
+            <p>© 2025 Коммерческое предложение по созданию сайта для ВЭД компании. Все права защищены.</p>
+        </div>
+    </footer>
+    
+    <script>
+        // Простая логика для кнопок
+        document.querySelectorAll('.btn').forEach(button => {
+            button.addEventListener('click', function() {
+                if(this.textContent === 'ВЫБРАТЬ') {
+                    alert('Спасибо за выбор пакета! Свяжусь с вами в ближайшее время для уточнения деталей.');
+                } else if(this.textContent === 'ПОДТВЕРДИТЬ СОГЛАСИЕ С ПРЕДЛОЖЕНИЕМ') {
+                    alert('Благодарю за подтверждение! В ближайшее время свяжусь с вами для обсуждения следующих шагов.');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
